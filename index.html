@@ -10,41 +10,40 @@
 body{font-family:'Poppins',sans-serif;color:#7A4A5A;background:linear-gradient(180deg,#FFD6E8,#F9A8C9,#F472B6,#FBCFE8);padding-bottom:82px;overflow-x:hidden}
 .arab{font-family:'Amiri',serif;font-size:28px;line-height:1.9;color:#9D4E6B;text-align:center}
 .hand{font-family:'Great Vibes',cursive;font-size:38px;color:#DB2777}
-.title{font-family:'Playfair Display',serif;font-size:26px;color:#9D174D;letter-spacing:1px}
+.title{font-family:'Playfair Display',serif;font-size:26px;color:#9D174D}
 small{font-weight:300;line-height:1.7;display:block;color:#9D6B7D}
-#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#FDE7F1,#F9A8C9,#F472B6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:1.2s}
-#cover.hide{opacity:0;pointer-events:none;transform:scale(1.08)}
-.arch{width:220px;height:300px;border:2px solid #F472B6;border-radius:110px 110px 18px 18px;background:linear-gradient(180deg,#FFF0F6,#FBCFE8);display:flex;align-items:center;justify-content:center;font-size:72px;margin:14px auto;overflow:hidden;box-shadow:0 15px 35px rgba(219,39,119,.3)}
-.btn{background:linear-gradient(90deg,#EC4899,#F472B6);color:white;border:none;padding:12px 26px;border-radius:30px;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(236,72,153,.4)}
+#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#FDE7F1,#F9A8C9,#F472B6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:1s}
+#cover.hide{opacity:0;pointer-events:none}
+.arch{width:220px;height:300px;border:2px solid #F472B6;border-radius:110px 110px 18px 18px;background:linear-gradient(180deg,#FFF0F6,#FBCFE8);display:flex;align-items:center;justify-content:center;font-size:72px;margin:14px auto}
+.btn{background:linear-gradient(90deg,#EC4899,#F472B6);color:white;border:none;padding:12px 26px;border-radius:30px;font-size:15px;cursor:pointer}
 .btnWA{background:#25D366;color:white;border:none;padding:12px 20px;border-radius:30px;cursor:pointer}
 .wrap{max-width:480px;margin:0 auto;padding:0 12px}
-.slide{background:linear-gradient(180deg,#FFF7FA,#FDE7F1);border-radius:24px;padding:26px 18px;margin:22px 0;text-align:center;box-shadow:0 12px 30px rgba(219,39,119,.22);border:1.5px solid #F9A8C9;opacity:0;transform:translateY(50px) scale(.96);transition:all .9s cubic-bezier(.2,.8,.3,1)}
-.slide.show{opacity:1;transform:none}
+.slide{background:linear-gradient(180deg,#FFF7FA,#FDE7F1);border-radius:24px;padding:26px 18px;margin:22px 0;text-align:center;box-shadow:0 12px 30px rgba(219,39,119,.22);border:1.5px solid #F9A8C9;opacity:1;transform:none;transition:all .8s}
 .slide.oval{border-radius:160px 160px 24px 24px;padding-top:36px}
 .kotak{background:white;border:1px solid #FBCFE8;border-radius:16px;padding:16px;margin:12px 0}
 img.foto{width:150px;height:200px;object-fit:cover;border-radius:80px 80px 12px 12px;border:2px solid #F472B6;background:#FBCFE8}
 .galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .galeri img{width:100%;height:130px;object-fit:cover;border-radius:12px;background:#FBCFE8}
 input,textarea,select{width:100%;padding:11px;border:1px solid #F472B6;border-radius:12px;margin:6px 0;font-family:'Poppins';background:white}
-#musicBtn{position:fixed;right:14px;bottom:90px;z-index:90;width:46px;height:46px;border-radius:50%;background:#EC4899;color:white;border:none;font-size:19px;box-shadow:0 5px 15px rgba(236,72,153,.5)}
+#musicBtn{position:fixed;right:14px;bottom:90px;z-index:90;width:46px;height:46px;border-radius:50%;background:#EC4899;color:white;border:none;font-size:19px}
 #editBtn{position:fixed;left:14px;bottom:90px;z-index:90;display:none;background:#9D174D;color:white;border:none;padding:10px 16px;border-radius:20px}
 #panel{position:fixed;inset:0;z-index:200;background:white;overflow:auto;padding:16px;display:none;color:#333}
 .count{display:flex;gap:8px;justify-content:center}
 .count div{background:linear-gradient(180deg,#EC4899,#F472B6);color:white;border-radius:12px;padding:10px;min-width:60px}
 .count b{font-size:20px;display:block}
 .ucapan{background:white;border-radius:12px;padding:10px;margin:8px 0;text-align:left;border:1px solid #FBCFE8}
-#menuBawah{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:95;background:linear-gradient(90deg,#9D174D,#EC4899,#9D174D);border-radius:18px;padding:8px;display:flex;gap:6px;box-shadow:0 8px 25px rgba(157,23,77,.45)}
+#menuBawah{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:95;background:linear-gradient(90deg,#9D174D,#EC4899,#9D174D);border-radius:18px;padding:8px;display:flex;gap:6px}
 #menuBawah button{background:rgba(255,255,255,.22);border:none;width:48px;height:44px;border-radius:12px;color:white;font-size:19px;cursor:pointer}
 #menuBawah button.aktif{background:white;color:#EC4899}
-.kupu{position:fixed;z-index:102;pointer-events:none;width:26px;height:20px;animation:terbangAcak 11s ease-in-out infinite}
-.kupu .sayap{position:absolute;top:0;width:13px;height:17px;background:radial-gradient(circle at 30% 30%,#FFF0F6,#F9A8C9,#DB2777);border-radius:50%;opacity:.96}
+.kupu{position:fixed;z-index:99;pointer-events:none;width:26px;height:20px;animation:terbangAcak 11s ease-in-out infinite}
+.kupu .sayap{position:absolute;top:0;width:13px;height:17px;background:radial-gradient(circle at 30% 30%,#FFF0F6,#F9A8C9,#DB2777);border-radius:50%}
 .kupu .sayap.kiri{left:0;transform-origin:right center;animation:epakKiri .38s ease-in-out infinite alternate}
 .kupu .sayap.kanan{right:0;transform-origin:left center;animation:epakKanan .38s ease-in-out infinite alternate}
 .kupu .badan{position:absolute;left:50%;top:5px;transform:translateX(-50%);width:3px;height:12px;background:#9D174D;border-radius:10px}
 @keyframes epakKiri{from{transform:rotateY(0deg) rotate(-10deg)}to{transform:rotateY(72deg) rotate(14deg)}}
 @keyframes epakKanan{from{transform:rotateY(0deg) rotate(10deg)}to{transform:rotateY(-72deg) rotate(-14deg)}}
 @keyframes terbangAcak{0%{transform:translate(0,0) rotate(-8deg)}20%{transform:translate(42vw,-18vh) rotate(10deg)}40%{transform:translate(18vw,-42vh) rotate(-12deg)}60%{transform:translate(-12vw,-24vh) rotate(8deg)}80%{transform:translate(28vw,8vh) rotate(-6deg)}100%{transform:translate(0,0) rotate(-8deg)}}
-.petal{position:fixed;top:-20px;z-index:101;pointer-events:none;animation:fall linear forwards}
+.petal{position:fixed;top:-20px;z-index:98;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(300deg);opacity:0}}
 </style>
 </head>
@@ -54,7 +53,7 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #F472B6;border-ra
 <p style="letter-spacing:3px;font-size:13px;color:#9D174D">THE WEDDING OF</p>
 <h1 class="title" id="cNama" style="font-size:34px">Raka &amp; Sinta</h1>
 <p>Yth. Bapak/Ibu/Saudara/i<br><b id="tamu">Tamu Undangan</b><br>di Tempat</p><br>
-<button class="btn" onclick="buka()">💌 Buka Undangan</button>
+<button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
 </div>
 <button id="musicBtn" onclick="toggleMusik()">🎵</button>
 <button id="editBtn" onclick="bukaPanel()">✏️ Edit</button>
@@ -64,4 +63,5 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #F472B6;border-ra
 <div class="slide"><img class="foto" id="fotoPria"><br><br><h2 class="title" id="namaPria">Raka Pratama</h2><small id="ortuPria">Putra dari Bapak ... &amp; Ibu ...</small><p class="hand">&amp;</p><img class="foto" id="fotoWanita"><br><br><h2 class="title" id="namaWanita">Sinta Dewi</h2><small id="ortuWanita">Putri dari Bapak ... &amp; Ibu ...</small></div>
 <div class="slide"><p class="title">Save The Date</p><p><small>Kami akan menikah, dan kami ingin Anda menjadi bagian dari hari istimewa kami!</small></p><div class="count"><div><b id="d">00</b>Hari</div><div><b id="h">00</b>Jam</div><div><b id="m">00</b>Menit</div><div><b id="s">00</b>Detik</div></div><div class="kotak"><b>Akad &amp; Resepsi</b><br><small id="tgl">Sabtu, 20 Desember 2026<br>08.00 - Selesai<br><span id="alamat">Gedung Serbaguna Ciawi, Bogor</span></small><br><br><a href="https://maps.google.com/?q=Ciawi+Bogor" target="_blank"><button class="btn">📍 Lihat Maps</button></a></div></div>
 <div class="slide"><p class="title">Galeri</p><div class="galeri"><img><img><img><img></div></div>
-<div class="slide"><p class="title">Amplop Digital</p><div class="kotak" style="padding:20px"><div id="logoAmplop" style="width:100px;height:56px;margin:0 auto 10px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:white;background:#108EE9">DANA</div><small id="namaAmplop" style="font-size:16px;font-weight:500">081400692469</small><br><small id="atasNama">a.n. Raka Pratama</small><br><img id="qris" style="width:170px;display
+<div class="slide"><p class="title">Amplop Digital</p><div class="kotak" style="padding:20px"><div id="logoAmplop" style="width:100px;height:56px;margin:0 auto 10px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:white;background:#108EE9">DANA</div><small id="namaAmplop" style="font-size:16px;font-weight:500">081400692469</small><br><small id="atasNama">a.n. Raka Pratama</small><br><img id="qris" style="width:170px;display:none;margin:10px auto;background:#FBCFE8;border-radius:12px"><br><button class="btn" onclick="salinAmplop()">Salin Nomor</button></div></div>
+<div class="slide"><p class="title">Tinggalkan Doa &amp; Ucapan</p><p><small>Berikan ucapan terbaik untuk Kedua Mempelai &amp; Konfirmasi Kehadiran</small></p><div class="kotak"><input id="uNama" placeholder="Nama kamu"><textarea id="uIsi" placeholder="Berikan Ucapan & Do'a"></textarea><p>Konfirmasi Kehadiran?</p><button class="btn" onclick="rsvp('Hadir')">✓ Hadir</button><button class="btn" onclick="rsvp('Tidak Hadir')" style="background:#F9A8C9">✕ Tidak Hadir</button><p id="rsvpInfo"></p><button class="btn" style="width:100%;margin-top:8px" onclick="kirimUcapan()">Send</button><div id
