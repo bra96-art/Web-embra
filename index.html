@@ -16,6 +16,7 @@ small{font-weight:300;line-height:1.7;display:block}
 #cover.hide{opacity:0;pointer-events:none}
 .frame{border:2px solid #E8B4B8;border-radius:24px;padding:30px 18px;background:#FFFBFB;box-shadow:0 10px 30px rgba(232,180,184,.5);max-width:420px;width:100%;color:#8A5A5E}
 .btn{background:#E8B4B8;color:white;border:none;padding:12px 28px;border-radius:30px;font-size:16px;cursor:pointer}
+.btnWA{background:#25D366;color:white;border:none;padding:12px 20px;border-radius:30px;font-size:15px;cursor:pointer}
 .wrap{max-width:480px;margin:0 auto;padding:16px 12px}
 .lembar{background:#FFFBFB;border:1.5px solid #E8B4B8;border-radius:22px;padding:28px 18px;margin:18px 0;box-shadow:0 8px 25px rgba(232,180,184,.35);position:relative;text-align:center;overflow:hidden}
 .lembar:before{content:"❀ ❀ ❀ ❀ ❀";display:block;color:#E8B4B8;font-size:18px;margin-bottom:10px}
@@ -23,7 +24,7 @@ small{font-weight:300;line-height:1.7;display:block}
 img.foto{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid #E8B4B8;background:#F3D5D8}
 .galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .galeri img{width:100%;height:130px;object-fit:cover;border-radius:12px;background:#F3D5D8}
-input,textarea{width:100%;padding:11px;border:1px solid #E8B4B8;border-radius:12px;margin:6px 0;font-family:'Poppins'}
+input,textarea,select{width:100%;padding:11px;border:1px solid #E8B4B8;border-radius:12px;margin:6px 0;font-family:'Poppins'}
 #musicBtn{position:fixed;left:14px;bottom:86px;z-index:90;width:48px;height:48px;border-radius:50%;background:#E8B4B8;color:white;border:none;font-size:20px}
 #editBtn{position:fixed;right:14px;bottom:86px;z-index:90;display:none;background:#8A5A5E;color:white;border:none;padding:10px 16px;border-radius:20px}
 #panel{position:fixed;inset:0;z-index:200;background:white;overflow:auto;padding:16px;display:none}
@@ -31,7 +32,6 @@ input,textarea{width:100%;padding:11px;border:1px solid #E8B4B8;border-radius:12
 .count div{background:#F3D5D8;border-radius:12px;padding:10px;min-width:62px}
 .count b{font-size:22px;display:block}
 .ucapan{background:#FFF5F5;border-radius:12px;padding:10px;margin:8px 0;text-align:left}
-.waBtn{background:#25D366;color:white;border:none;padding:8px 14px;border-radius:20px;cursor:pointer}
 #menuBawah{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:95;background:#FFFBFB;border:1.5px solid #E8B4B8;border-radius:30px;padding:8px 6px;display:flex;gap:4px;box-shadow:0 8px 25px rgba(232,180,184,.45);max-width:96vw;overflow-x:auto}
 #menuBawah button{background:none;border:none;display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 2px;cursor:pointer;color:#8A5A5E;font-family:'Poppins';font-size:9px}
 #menuBawah .ico{width:36px;height:36px;border-radius:50%;background:#F3D5D8;border:1.5px solid #E8B4B8;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:2px}
@@ -50,9 +50,9 @@ input,textarea{width:100%;padding:11px;border:1px solid #E8B4B8;border-radius:12
 <div class="lembar"><img class="foto" id="fotoPria"><br><br><h2 class="title" id="namaPria">Raka Pratama</h2><small id="ortuPria">Putra dari Bapak ... &amp; Ibu ...</small><p class="hand">&amp;</p><img class="foto" id="fotoWanita"><br><br><h2 class="title" id="namaWanita">Sinta Dewi</h2><small id="ortuWanita">Putri dari Bapak ... &amp; Ibu ...</small></div>
 <div class="lembar"><p class="title">Save The Date</p><div class="count"><div><b id="d">00</b>Hari</div><div><b id="h">00</b>Jam</div><div><b id="m">00</b>Menit</div><div><b id="s">00</b>Detik</div></div><div class="kotak"><b>Akad &amp; Resepsi</b><br><small id="tgl">Sabtu, 20 Desember 2026<br>08.00 - Selesai<br><span id="alamat">Gedung Serbaguna Ciawi, Bogor</span></small><br><br><a href="https://maps.google.com/?q=Ciawi+Bogor" target="_blank"><button class="btn">📍 Google Maps</button></a></div></div>
 <div class="lembar"><p class="title">Galeri</p><div class="galeri"><img><img><img><img></div></div>
-<div class="lembar"><p class="title">Amplop Digital</p><div class="kotak"><small id="rek">BCA - 1234567890 a.n Raka</small><br><button class="btn" onclick="salin()">Salin</button></div><div class="kotak"><small>QRIS</small><br><img id="qris" style="width:160px;background:#F3D5D8"></div></div>
+<div class="lembar"><p class="title">Amplop Digital</p><div class="kotak" style="padding:20px"><div id="logoAmplop" style="width:100px;height:56px;margin:0 auto 10px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:white;background:#108EE9">DANA</div><small id="namaAmplop" style="font-size:16px;font-weight:500">081400692469</small><br><small id="atasNama">a.n. Raka Pratama</small><br><img id="qris" style="width:170px;display:none;margin:10px auto;background:#F3D5D8;border-radius:12px"><br><button class="btn" onclick="salinAmplop()">Salin Nomor</button></div></div>
 <div class="lembar"><p class="hand">Kirim Doa &amp; Ucapan</p><div class="kotak"><button class="btn" onclick="rsvp('Hadir')">✅ Hadir</button><button class="btn" onclick="rsvp('Berhalangan')">❌ Berhalangan</button><p id="rsvpInfo"></p><input id="uNama" placeholder="Nama kamu"><textarea id="uIsi" placeholder="Tulis doa terbaikmu..."></textarea><button class="btn" onclick="kirimUcapan()">Kirim Ucapan 💌</button><div id="listUcapan"></div></div></div>
-<div class="lembar"><small>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</small><br><br><p class="arab">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><small>"Semoga Allah memberkahi kalian dan mengumpulkan kalian dalam kebaikan."</small><br><br><p class="arab">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><p style="font-size:13px">Wassalamualaikum Warahmatullahi Wabarakatuh</p><p class="hand">Raka &amp; Sinta</p></div>
+<div class="lembar"><small>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</small><br><br><p class="arab">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><small>"Semoga Allah memberkahi kalian dan mengumpulkan kalian dalam kebaikan."</small><br><br><p class="arab">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><p style="font-size:13px">Wassalamualaikum Warahmatullahi Wabarakatuh</p><p class="hand" id="penutupNama">Raka &amp; Sinta</p></div>
 </div>
 <div id="menuBawah">
 <button onclick="keLembar(0,this)"><span class="ico">🌸</span>Pembukaan</button>
@@ -67,13 +67,23 @@ input,textarea{width:100%;padding:11px;border:1px solid #E8B4B8;border-radius:12
 <div id="adminBox" style="display:none">
 <label>Username Baru</label><input id="nu"><label>Password Baru</label><input id="np">
 <label>Nama Cover</label><input id="eCover"><label>Nama Pria</label><input id="ePria"><label>Orang Tua Pria</label><input id="eOrtP"><label>Nama Wanita</label><input id="eWanita"><label>Orang Tua Wanita</label><input id="eOrtW">
+<label>Nama Penutup (paling bawah)</label><input id="ePenutup">
 <label>Ayat Arab</label><textarea id="eAyat"></textarea><label>Artinya</label><textarea id="eArti"></textarea><label>Pembukaan</label><textarea id="ePemb"></textarea>
 <label>Tanggal Countdown</label><input id="eTglCD"><label>Teks Tanggal</label><input id="eTglTxt">
-<label>Alamat</label><input id="eAlmt"><label>Rekening</label><input id="eRek">
+<label>Alamat</label><input id="eAlmt">
+<label>Jenis Amplop (yang muncul di web)</label><select id="eJenis"><option value="dana">DANA</option><option value="ovo">OVO</option><option value="bca">BCA</option><option value="mandiri">MANDIRI</option><option value="qris">QRIS</option></select>
+<label>Nomor Amplop</label><input id="eNoAmplop"><label>Atas Nama</label><input id="eAtasNama">
 <label>Upload Musik</label><input type="file" id="fMusik" accept="audio/*"><label>Link Musik</label><input id="eMusik">
 <label>Foto Pria</label><input type="file" id="fPria" accept="image/*"><label>Foto Wanita</label><input type="file" id="fWanita" accept="image/*"><label>QRIS</label><input type="file" id="fQris" accept="image/*">
-<hr><h3>Daftar Tamu 200 Orang</h3><textarea id="daftar" placeholder="Nama|NomorWA"></textarea><label>Template WA</label><textarea id="tpl" rows="8"></textarea>
-<button class="btn" onclick="simpan()">💾 Simpan</button><button class="btn" onclick="renderTamu()">Tampilkan Daftar Tamu</button><div id="tamuList"></div>
+<hr><h3>Kirim ke Tamu - Cuma Nama Aja</h3>
+<p><small>Tulis nama tamu, klik Kirim WA, langsung kebuka WA lu, tinggal pilih kontak di HP lu.</small></p>
+<input id="namaTamu" placeholder="Tulis nama tamu, contoh: Budi Santoso">
+<textarea id="tpl" rows="8"></textarea>
+<button class="btnWA" onclick="kirimWA()">💬 Kirim via WhatsApp Saya</button>
+<button class="btn" onclick="salinLink()">Salin Link Undangan</button>
+<p id="linkInfo" style="word-break:break-all"></p>
+<hr>
+<button class="btn" onclick="simpan()">💾 Simpan Semua</button>
 <button class="btn" onclick="exportHTML()">⬇️ Download index.html</button><button class="btn" onclick="resetAll()">Reset</button><button class="btn" onclick="document.getElementById('panel').style.display='none'">Tutup</button>
 </div></div>
 <script>
@@ -81,11 +91,12 @@ try{
 let S=JSON.parse(localStorage.getItem('und')||'{}');
 let user=localStorage.getItem('u')||'admin',pass=localStorage.getItem('p')||'1234';
 function save(){localStorage.setItem('und',JSON.stringify(S))}
-function apply(){if(S.ayat)ayat.innerText=S.ayat;if(S.arti)arti.innerText=S.arti;if(S.pemb)pembukaan.innerText=S.pemb;if(S.cover)cNama.innerText=S.cover;if(S.pria)namaPria.innerText=S.pria;if(S.wanita)namaWanita.innerText=S.wanita;if(S.ortP)ortuPria.innerText=S.ortP;if(S.ortW)ortuWanita.innerText=S.ortW;if(S.tglTxt)tgl.innerText=S.tglTxt;if(S.alamat)alamat.innerText=S.alamat;if(S.rek)rek.innerText=S.rek;if(S.musik)musik.src=S.musik;if(S.fotoP)fotoPria.src=S.fotoP;if(S.fotoW)fotoWanita.src=S.fotoW;if(S.qris)qris.src=S.qris}
+function renderAmplop(){let j=S.jenis||'dana';let map={dana:['DANA','#108EE9'],ovo:['OVO','#4C3494'],bca:['BCA','#0060AF'],mandiri:['MANDIRI','#003D79'],qris:['QRIS','#000']};logoAmplop.innerText=map[j][0];logoAmplop.style.background=map[j][1];namaAmplop.innerText=S.noAmplop||'081400692469';atasNama.innerText=S.atasNama?('a.n. '+S.atasNama):'';qris.style.display=j=='qris'?'block':'none';if(S.qris)qris.src=S.qris}
+function apply(){if(S.ayat)ayat.innerText=S.ayat;if(S.arti)arti.innerText=S.arti;if(S.pemb)pembukaan.innerText=S.pemb;if(S.cover)cNama.innerText=S.cover;if(S.penutup)penutupNama.innerText=S.penutup;if(S.pria)namaPria.innerText=S.pria;if(S.wanita)namaWanita.innerText=S.wanita;if(S.ortP)ortuPria.innerText=S.ortP;if(S.ortW)ortuWanita.innerText=S.ortW;if(S.tglTxt)tgl.innerText=S.tglTxt;if(S.alamat)alamat.innerText=S.alamat;if(S.musik)musik.src=S.musik;if(S.fotoP)fotoPria.src=S.fotoP;if(S.fotoW)fotoWanita.src=S.fotoW;renderAmplop()}
 const q=new URLSearchParams(location.search);if(q.get('to'))tamu.innerText=q.get('to');if(q.get('admin')=='true')editBtn.style.display='block';
 function buka(){cover.classList.add('hide');musik.play().catch(()=>{})}
 function toggleMusik(){musik.paused?musik.play():musik.pause()}
-function salin(){navigator.clipboard.writeText(rek.innerText);alert('Tersalin!')}
+function salinAmplop(){navigator.clipboard.writeText(namaAmplop.innerText);alert('Tersalin: '+namaAmplop.innerText)}
 function rsvp(v){localStorage.setItem('rsvp',v);rsvpInfo.innerText='Kamu: '+v}
 function kirimUcapan(){let n=uNama.value||'Tamu',t=uIsi.value;if(!t)return;let l=JSON.parse(localStorage.getItem('uc')||'[]');l.unshift({n,t});localStorage.setItem('uc',JSON.stringify(l));renderUcapan()}
 function renderUcapan(){let l=JSON.parse(localStorage.getItem('uc')||'[]');listUcapan.innerHTML=l.map(u=>`<div class="ucapan"><b>${u.n}</b><br><small>${u.t}</small></div>`).join('')}
@@ -95,14 +106,16 @@ setInterval(()=>{let target=new Date(S.tglCD||'2026-12-20T08:00:00');let t=targe
 function keLembar(i,el){document.querySelectorAll('.lembar')[i].scrollIntoView({behavior:'smooth'});document.querySelectorAll('#menuBawah button').forEach(b=>b.classList.remove('aktif'));el.classList.add('aktif')}
 function bukaPanel(){panel.style.display='block';isiForm()}
 function login(){if(lu.value==user&&lp.value==pass){loginBox.style.display='none';adminBox.style.display='block'}else alert('Salah!')}
-function isiForm(){eCover.value=S.cover||'';ePria.value=S.pria||'';eOrtP.value=S.ortP||'';eWanita.value=S.wanita||'';eOrtW.value=S.ortW||'';eAyat.value=S.ayat||ayat.innerText;eArti.value=S.arti||'';ePemb.value=S.pemb||'';eTglCD.value=S.tglCD||'2026-12-20T08:00';eTglTxt.value=S.tglTxt||'';eAlmt.value=S.alamat||'';eRek.value=S.rek||'';eMusik.value=S.musik||'';daftar.value=S.daftar||'';tpl.value=S.tpl||'Assalamualaikum Warahmatullahi Wabarakatuh\nYth. [Nama]\nBerikut undangannya: '+location.origin+location.pathname+'?to=[Nama]\nWassalamualaikum Warahmatullahi Wabarakatuh\nRaka & Sinta'}
+function isiForm(){eCover.value=S.cover||'';ePenutup.value=S.penutup||'Raka & Sinta';ePria.value=S.pria||'';eOrtP.value=S.ortP||'';eWanita.value=S.wanita||'';eOrtW.value=S.ortW||'';eAyat.value=S.ayat||ayat.innerText;eArti.value=S.arti||'';ePemb.value=S.pemb||'';eTglCD.value=S.tglCD||'2026-12-20T08:00';eTglTxt.value=S.tglTxt||'';eAlmt.value=S.alamat||'';eJenis.value=S.jenis||'dana';eNoAmplop.value=S.noAmplop||'';eAtasNama.value=S.atasNama||'';eMusik.value=S.musik||'';tpl.value=S.tpl||'Assalamualaikum Warahmatullahi Wabarakatuh\nYth. Bapak/Ibu/Saudara/i [Nama]\nDengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami.\nBerikut undangan digitalnya:\nLINK\nMerupakan suatu kehormatan bagi kami apabila berkenan hadir.\nWassalamualaikum Warahmatullahi Wabarakatuh\nKami yang berbahagia, Raka & Sinta'}
 function fileTo(id,k){let f=document.getElementById(id).files[0];if(!f)return;let r=new FileReader();r.onload=e=>{S[k]=e.target.result;save();apply()};r.readAsDataURL(f)}
-function simpan(){if(nu.value)user=nu.value;if(np.value)pass=np.value;localStorage.setItem('u',user);localStorage.setItem('p',pass);S.cover=eCover.value;S.pria=ePria.value;S.ortP=eOrtP.value;S.wanita=eWanita.value;S.ortW=eOrtW.value;S.ayat=eAyat.value;S.arti=eArti.value;S.pemb=ePemb.value;S.tglCD=eTglCD.value;S.tglTxt=eTglTxt.value;S.alamat=eAlmt.value;S.rek=eRek.value;S.musik=eMusik.value;S.daftar=daftar.value;S.tpl=tpl.value;fileTo('fMusik','musik');fileTo('fPria','fotoP');fileTo('fWanita','fotoW');fileTo('fQris','qris');save();apply();alert('Tersimpan!')}
-function renderTamu(){let lines=daftar.value.split('\n').filter(Boolean);tamuList.innerHTML=lines.map(l=>{let[n,no]=l.split('|');let msg=encodeURIComponent(tpl.value.replaceAll('[Nama]',n));return `<div class="ucapan"><b>${n}</b> <button class="waBtn" onclick="window.open('https://wa.me/${(no||'').replace(/[^0-9]/g,'')}?text=${msg}')">Kirim WA</button></div>`}).join('')}
+function simpan(){if(nu.value)user=nu.value;if(np.value)pass=np.value;localStorage.setItem('u',user);localStorage.setItem('p',pass);S.cover=eCover.value;S.penutup=ePenutup.value;S.pria=ePria.value;S.ortP=eOrtP.value;S.wanita=eWanita.value;S.ortW=eOrtW.value;S.ayat=eAyat.value;S.arti=eArti.value;S.pemb=ePemb.value;S.tglCD=eTglCD.value;S.tglTxt=eTglTxt.value;S.alamat=eAlmt.value;S.jenis=eJenis.value;S.noAmplop=eNoAmplop.value;S.atasNama=eAtasNama.value;S.musik=eMusik.value;S.tpl=tpl.value;fileTo('fMusik','musik');fileTo('fPria','fotoP');fileTo('fWanita','fotoW');fileTo('fQris','qris');save();apply();alert('Tersimpan!')}
+function buatLink(){let n=namaTamu.value.trim()||'Tamu Undangan';return location.origin+location.pathname+'?to='+encodeURIComponent(n)}
+function kirimWA(){let n=namaTamu.value.trim();if(!n){alert('Tulis nama tamu dulu bro');return}let link=buatLink();linkInfo.innerText=link;let pesan=tpl.value.replaceAll('[Nama]',n).replace('LINK',link);window.open('https://wa.me/?text='+encodeURIComponent(pesan),'_blank')}
+function salinLink(){let link=buatLink();navigator.clipboard.writeText(link);linkInfo.innerText=link;alert('Link tersalin: '+link)}
 function exportHTML(){let b=new Blob([document.documentElement.outerHTML],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='index.html';a.click()}
 function resetAll(){localStorage.clear();location.reload()}
 apply();renderUcapan();
 }catch(e){console.log(e)}
 </script>
 </body>
-                                                                                                                                                                                           </html>
+  </html>
