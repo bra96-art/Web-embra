@@ -16,12 +16,13 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradie
 small{font-weight:300;line-height:1.7;display:block;color:#7A8AA0}
 #cover{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#BAE6FD,#FBCFE8);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
 .frameCover{position:relative;border:2px solid #fff;outline:1px solid #F9A8D4;outline-offset:6px;border-radius:28px;padding:24px 20px;background:rgba(255,255,255,.92);box-shadow:0 20px 50px rgba(107,140,174,.25);max-width:420px;width:100%;color:#6B8CAE}
-#fotoCover{width:160px;height:210px;object-fit:cover;border-radius:80px 80px 18px 18px;border:4px solid #fff;outline:2px solid #F9A8D4;outline-offset:3px;background:#E0F2FE;margin:0 auto 12px;display:block}
+#fotoCover{width:170px;height:220px;object-fit:cover;border-radius:90px 90px 20px 20px;border:4px solid #fff;outline:2px solid #F9A8D4;outline-offset:3px;background:#E0F2FE;margin:0 auto 12px;display:block}
 .btn{background:linear-gradient(90deg,#7DD3FC,#F9A8D4);color:white;border:none;padding:13px 28px;border-radius:30px;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(249,168,212,.45)}
 .btnWA{background:#25D366;color:white;border:none;padding:12px 20px;border-radius:30px;font-size:15px;cursor:pointer}
 .wrap{max-width:480px;margin:0 auto;padding:16px 12px}
-.lembar{position:relative;background:rgba(255,255,255,.96);border-radius:26px;padding:42px 20px;margin:22px 0;text-align:center;box-shadow:0 15px 40px rgba(107,140,174,.18);border:1.5px solid #BAE6FD;opacity:0;transform:translateY(40px);transition:all .9s ease}
-.lembar.show{opacity:1;transform:none}
+.lembar{position:relative;background:rgba(255,255,255,.96);border-radius:26px;padding:42px 20px;margin:22px 0;text-align:center;box-shadow:0 15px 40px rgba(107,140,174,.18);border:1.5px solid #BAE6FD;opacity:1}
+.lembar.anim{animation:naikPelan .9s ease both}
+@keyframes naikPelan{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 .lembar:before{content:"";position:absolute;inset:12px;border:1.5px solid #F9A8D4;border-radius:20px;pointer-events:none}
 .lembar:after{content:"✦ 🌸 ✦";position:absolute;top:0;left:50%;transform:translateX(-50%);background:#fff;padding:0 12px;color:#F9A8D4;font-size:15px;letter-spacing:2px}
 .lembar.oval{border-radius:160px 160px 26px 26px;padding-top:48px}
@@ -32,9 +33,9 @@ small{font-weight:300;line-height:1.7;display:block;color:#7A8AA0}
 .bungaPojok.br{bottom:-2px;right:-2px}
 .labelAyat{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#E0F2FE,#FCE7F3);border:1px solid #BAE6FD;color:#6B8CAE;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600}
 .kotak{background:linear-gradient(180deg,#F0F9FF,#FFF7FA);border:1px solid #BAE6FD;border-radius:18px;padding:16px;margin:12px 0}
-img.foto{width:150px;height:190px;object-fit:cover;border-radius:75px 75px 18px 18px;border:4px solid #fff;outline:2px solid #F9A8D4;outline-offset:3px;background:#E0F2FE;display:block;margin:0 auto}
+img.foto{width:160px;height:210px;object-fit:cover;border-radius:80px 80px 18px 18px;border:4px solid #fff;outline:2px solid #F9A8D4;outline-offset:3px;background:#E0F2FE;display:block;margin:0 auto}
 .galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.galeri img{width:100%;height:150px;object-fit:cover;border-radius:60px 60px 14px 14px;background:#E0F2FE;border:2px solid #fff}
+.galeri img{width:100%;height:160px;object-fit:cover;border-radius:40px 40px 14px 14px;background:#E0F2FE;border:2px solid #fff}
 input,textarea,select{width:100%;padding:12px;border:1.5px solid #BAE6FD;border-radius:14px;margin:6px 0;font-family:'Poppins';background:#fff}
 #musicBtn{position:fixed;left:14px;bottom:86px;z-index:90;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#7DD3FC,#F9A8D4);color:white;border:none;font-size:20px}
 #editBtn{position:fixed;right:14px;bottom:86px;z-index:90;display:none;background:#6B8CAE;color:white;border:none;padding:10px 16px;border-radius:20px}
@@ -49,51 +50,4 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #BAE6FD;border-
 #menuBawah button.aktif .ico{background:linear-gradient(135deg,#7DD3FC,#F9A8D4);color:white}
 .rsvpBtn{flex:1;padding:14px;border-radius:16px;border:2px solid #BAE6FD;background:#fff;font-weight:600;cursor:pointer;font-family:'Poppins'}
 .rsvpBtn.pilihHadir{background:linear-gradient(90deg,#7DD3FC,#38BDF8);color:#fff;border-color:transparent}
-.rsvpBtn.pilihTidak{background:linear-gradient(90deg,#F9A8D4,#EC4899);color:#fff;border-color:transparent}
-.mekarBunga{position:fixed;z-index:1000;pointer-events:none;font-size:16px;animation:mekar 1s ease-out forwards}
-@keyframes mekar{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.4)}}
-.danaLogo{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 10px}
-.danaLogo .bulat{width:52px;height:52px;border-radius:50%;background:#108EE9;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:700}
-.danaLogo .teks{font-size:32px;font-weight:800;color:#108EE9;letter-spacing:2px}
-</style>
-</head>
-<body>
-<div id="cover"><div class="frameCover"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><img id="fotoCover" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80&auto=format&fit=crop"><p style="letter-spacing:3px;font-size:12px">UNDANGAN PERNIKAHAN</p><h1 class="hand" id="cNama">Raka &amp; Sinta</h1><p>Yth. Bapak/Ibu/Saudara/i<br><b id="tamu">Tamu Undangan</b><br>di Tempat</p><br><button class="btn" onclick="document.getElementById('cover').style.display='none'">💌 Buka Undangan</button></div></div>
-<button id="musicBtn" onclick="toggleMusik()">🎵</button>
-<button id="editBtn" onclick="bukaPanel()">✏️ Edit</button>
-<audio id="musik" loop></audio>
-<div class="wrap">
-<div class="lembar oval"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><p style="font-size:14px;color:#6B8CAE">The Wedding Of</p><img id="fotoHome" style="width:170px;height:220px;object-fit:cover;border-radius:85px 85px 18px 18px;border:4px solid #fff;outline:2px solid #F9A8D4;outline-offset:3px;margin:12px auto;display:block;background:#E0F2FE" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80&auto=format&fit=crop"><h1 class="hand" id="homeNama">Raka &amp; Sinta</h1><p style="font-size:14px;color:#5A6B84">Kami akan menikah, dan kami ingin Anda menjadi bagian dari hari istimewa kami</p><p style="font-weight:700;color:#6B8CAE;margin:8px 0">Minggu, 20 Desember 2026</p><div class="count"><div><b id="d">00</b>Hari</div><div><b id="h">00</b>Jam</div><div><b id="m">00</b>Menit</div><div><b id="s">00</b>Detik</div></div></div>
-<div class="lembar"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><p class="arab">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><div class="kotak"><p id="pembukaan" style="font-size:15px;line-height:1.8;color:#334155">Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, insyaa Allah kami akan menyelenggarakan acara pernikahan :</p></div><img class="foto" id="fotoPria"><h2 class="title" id="namaPria" style="margin-top:10px">Raka Pratama</h2><small id="ortuPria">Putra dari Bapak ... &amp; Ibu ...</small><p class="hand">&amp;</p><img class="foto" id="fotoWanita"><h2 class="title" id="namaWanita" style="margin-top:10px">Sinta Dewi</h2><small id="ortuWanita">Putri dari Bapak ... &amp; Ibu ...</small></div>
-<div class="lembar"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><p class="arab" id="ayat">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p><small id="arti">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</small><span class="labelAyat">QS. Ar-Rum : 21</span></div>
-<div class="lembar oval"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><p class="hand" style="font-size:36px">Akad Nikah</p><h2 style="font-size:26px;color:#334155;margin:10px 0">MINGGU, 20 DESEMBER 2026</h2><p style="color:#5A6B84">Pukul 08.00 - 10.00 WIB</p><p><b id="tempatAkad">Gedung Serbaguna Ciawi, Bogor</b></p><small id="alamatAkad">Jl. Raya Ciawi, Bogor, Jawa Barat</small><br><a href="https://maps.google.com/?q=Ciawi+Bogor" target="_blank"><button class="btn">🔍 Lihat Maps</button></a></div>
-<div class="lembar oval"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><p class="hand" style="font-size:36px">Resepsi</p><h2 style="font-size:26px;color:#334155;margin:10px 0">MINGGU, 20 DESEMBER 2026</h2><p style="color:#5A6B84">Pukul 10.00 - 14.00 WIB</p><p><b id="tempatResepsi">Gedung Serbaguna Ciawi, Bogor</b></p><small id="alamatResepsi">Jl. Raya Ciawi, Bogor, Jawa Barat</small><br><a href="https://maps.google.com/?q=Ciawi+Bogor" target="_blank"><button class="btn">🔍 Lihat Maps</button></a></div>
-<div class="lembar"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><p class="title">Galeri</p><div class="galeri"><img><img><img><img></div></div>
-<div class="lembar"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><p class="title">Amplop Digital</p><div class="kotak"><div id="logoAmplop"><div class="danaLogo"><span class="bulat">◐</span><span class="teks">DANA</span></div></div><small id="namaAmplop" style="font-size:16px;font-weight:600;color:#334155">081400692469</small><br><small id="atasNama">a.n. Raka Pratama</small><br><img id="qris" style="width:170px;display:none;margin:10px auto"><br><button class="btn" onclick="salinAmplop()">Salin Nomor</button></div></div>
-<div class="lembar"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><p class="hand">Kirim Doa &amp; Ucapan</p><div class="kotak"><p style="font-weight:600;color:#6B8CAE">Kamu bisa hadir?</p><div style="display:flex;gap:10px"><button id="btnHadir" class="rsvpBtn" onclick="rsvp('Hadir')">✅ Hadir</button><button id="btnTidak" class="rsvpBtn" onclick="rsvp('Berhalangan')">💌 Berhalangan</button></div><p id="rsvpInfo" style="color:#EC4899"></p><input id="uNama" placeholder="Nama kamu"><textarea id="uIsi" placeholder="Tulis doa terbaikmu..."></textarea><button class="btn" style="width:100%" onclick="kirimUcapan()">Kirim Ucapan 💌</button><div id="listUcapan"></div></div></div>
-<div class="lembar"><span class="bungaPojok tl">🌸</span><span class="bungaPojok tr">🌺</span><span class="bungaPojok bl">🌷</span><span class="bungaPojok br">🌸</span><p class="arab">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><small>"Semoga Allah memberkahi kalian dan mengumpulkan kalian dalam kebaikan."</small><p style="font-size:14px;line-height:1.8;color:#5A6B84;margin-top:14px">Makasih banyak udah mau dateng dan ngasih doa buat kami. Sampai ketemu di hari bahagia ya! 💙💗</p><p class="arab" style="margin-top:14px">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><p style="margin-top:10px;font-size:13px;color:#5A6B84">Kami yang berbahagia</p><p class="hand" id="penutupNama">Raka &amp; Sinta</p></div>
-</div>
-<div id="menuBawah">
-<button onclick="keLembar(0,this)"><span class="ico">⌂</span>Home</button>
-<button onclick="keLembar(1,this)"><span class="ico">💑</span>Mempelai</button>
-<button onclick="keLembar(3,this)"><span class="ico">📅</span>Event</button>
-<button onclick="keLembar(6,this)"><span class="ico">💌</span>Amplop</button>
-<button onclick="keLembar(7,this)"><span class="ico">💬</span>Ucapan</button>
-</div>
-<div id="panel"><h2>Panel Admin</h2><div id="loginBox"><input id="lu" placeholder="Username"><input id="lp" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button><p>Default: admin / 1234</p></div>
-<div id="adminBox" style="display:none">
-<label>Username Baru</label><input id="nu"><label>Password Baru</label><input id="np">
-<label>Foto Cover / Home Pengantin</label><input type="file" id="fCover" accept="image/*">
-<label>Nama Cover</label><input id="eCover"><label>Nama Pria</label><input id="ePria"><label>Orang Tua Pria</label><input id="eOrtP"><label>Nama Wanita</label><input id="eWanita"><label>Orang Tua Wanita</label><input id="eOrtW">
-<label>Nama Penutup</label><input id="ePenutup">
-<label>Ayat Arab</label><textarea id="eAyat"></textarea><label>Artinya</label><textarea id="eArti"></textarea><label>Pembukaan</label><textarea id="ePemb"></textarea>
-<label>Tanggal Countdown</label><input id="eTglCD"><label>Teks Tanggal</label><input id="eTglTxt">
-<label>Alamat</label><input id="eAlmt">
-<label>Jenis Amplop</label><select id="eJenis"><option value="dana">DANA</option><option value="ovo">OVO</option><option value="bca">BCA</option><option value="mandiri">MANDIRI</option><option value="qris">QRIS</option></select>
-<label>Nomor Amplop</label><input id="eNoAmplop"><label>Atas Nama</label><input id="eAtasNama">
-<label>Upload Musik</label><input type="file" id="fMusik" accept="audio/*"><label>Link Musik</label><input id="eMusik">
-<label>Foto Pria</label><input type="file" id="fPria" accept="image/*"><label>Foto Wanita</label><input type="file" id="fWanita" accept="image/*"><label>QRIS</label><input type="file" id="fQris" accept="image/*">
-<hr><h3>Kirim ke Tamu - Cuma Nama Aja</h3>
-<input id="namaTamu" placeholder="Nama tamu, contoh: Budi Santoso">
-<textarea id="tpl" rows="8"></textarea>
-<button class="btnWA" onclick="kirimWA()">
+.rsvpBtn.pilihTidak{background:linear-gradient(90deg,#F9A8D4,#EC4899);color:#
