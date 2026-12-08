@@ -18,7 +18,7 @@ small{font-weight:300;line-height:1.7;display:block;color:#9D6B7D}
 .btn{background:linear-gradient(90deg,#EC4899,#F472B6);color:white;border:none;padding:12px 26px;border-radius:30px;font-size:15px;cursor:pointer}
 .btnWA{background:#25D366;color:white;border:none;padding:12px 20px;border-radius:30px;cursor:pointer}
 .wrap{max-width:480px;margin:0 auto;padding:0 12px}
-.slide{background:linear-gradient(180deg,#FFF7FA,#FDE7F1);border-radius:24px;padding:26px 18px;margin:22px 0;text-align:center;box-shadow:0 12px 30px rgba(219,39,119,.22);border:1.5px solid #F9A8C9;opacity:0;transform:translateY(50px) scale(.96);transition:all .9s}
+.slide{background:linear-gradient(180deg,#FFF7FA,#FDE7F1);border-radius:24px;padding:26px 18px;margin:22px 0;text-align:center;box-shadow:0 12px 30px rgba(219,39,119,.22);border:1.5px solid #F9A8C9;opacity:0;transform:translateY(50px) scale(.96);transition:all .9s cubic-bezier(.2,.8,.3,1)}
 .slide.show{opacity:1;transform:none}
 .slide.oval{border-radius:160px 160px 24px 24px;padding-top:36px}
 .kotak{background:white;border:1px solid #FBCFE8;border-radius:16px;padding:16px;margin:12px 0}
@@ -36,8 +36,14 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #F472B6;border-ra
 #menuBawah{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:95;background:linear-gradient(90deg,#9D174D,#EC4899,#9D174D);border-radius:18px;padding:8px;display:flex;gap:6px}
 #menuBawah button{background:rgba(255,255,255,.22);border:none;width:48px;height:44px;border-radius:12px;color:white;font-size:19px;cursor:pointer}
 #menuBawah button.aktif{background:white;color:#EC4899}
-.kupu-asli{position:fixed;z-index:99;pointer-events:none;width:54px;height:54px;object-fit:contain;animation:terbangAsli 12s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(219,39,119,.35))}
-@keyframes terbangAsli{0%{transform:translate(0,0) rotate(-8deg) scaleX(1)}18%{transform:translate(38vw,-16vh) rotate(10deg) scaleX(.82)}36%{transform:translate(14vw,-38vh) rotate(-12deg) scaleX(1)}54%{transform:translate(-14vw,-22vh) rotate(8deg) scaleX(.85)}72%{transform:translate(30vw,6vh) rotate(-6deg) scaleX(1)}100%{transform:translate(0,0) rotate(-8deg) scaleX(.9)}}
+.kupu{position:fixed;z-index:99;pointer-events:none;width:26px;height:20px;animation:terbangAcak 11s ease-in-out infinite}
+.kupu .sayap{position:absolute;top:0;width:13px;height:17px;background:radial-gradient(circle at 30% 30%,#FFF0F6,#F9A8C9,#DB2777);border-radius:50%}
+.kupu .sayap.kiri{left:0;transform-origin:right center;animation:epakKiri .38s ease-in-out infinite alternate}
+.kupu .sayap.kanan{right:0;transform-origin:left center;animation:epakKanan .38s ease-in-out infinite alternate}
+.kupu .badan{position:absolute;left:50%;top:5px;transform:translateX(-50%);width:3px;height:12px;background:#9D174D;border-radius:10px}
+@keyframes epakKiri{from{transform:rotateY(0deg) rotate(-10deg)}to{transform:rotateY(72deg) rotate(14deg)}}
+@keyframes epakKanan{from{transform:rotateY(0deg) rotate(10deg)}to{transform:rotateY(-72deg) rotate(-14deg)}}
+@keyframes terbangAcak{0%{transform:translate(0,0) rotate(-8deg)}20%{transform:translate(42vw,-18vh) rotate(10deg)}40%{transform:translate(18vw,-42vh) rotate(-12deg)}60%{transform:translate(-12vw,-24vh) rotate(8deg)}80%{transform:translate(28vw,8vh) rotate(-6deg)}100%{transform:translate(0,0) rotate(-8deg)}}
 .petal{position:fixed;top:-20px;z-index:98;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(300deg);opacity:0}}
 </style>
@@ -86,8 +92,4 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #F472B6;border-ra
 <button class="btnWA" onclick="kirimWA()">💬 Kirim via WhatsApp Saya</button>
 <button class="btn" onclick="salinLink()">Salin Link</button><p id="linkInfo" style="word-break:break-all"></p><hr>
 <button class="btn" onclick="simpan()">💾 Simpan Semua</button>
-<button class="btn" onclick="exportHTML()">⬇️ Download index.html</button><button class="btn" onclick="resetAll()">Reset</button><button class="btn" onclick="document.getElementById('panel').style.display='none'">Tutup</button>
-</div></div>
-<script>
-document.body.style.overflow='hidden';
-function bukaUndangan(){var c=document.getElementById('cover');c.classList.add('hide');setTimeout(function(){c.style.display='none'},900);document.body.style
+<button class="btn" onclick="exportHTML()">⬇️ Download index.html</button><button class="btn"
