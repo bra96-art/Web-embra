@@ -8,15 +8,16 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Poppins',sans-serif;color:#6B4A4F;overflow-x:hidden;background:#FDF0F2;padding-bottom:80px}
-.bg-taman{position:fixed;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1200') center/cover no-repeat}
+.bg-taman{position:fixed;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover no-repeat}
 .bg-taman:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,245,245,.55),rgba(243,213,216,.65))}
 .arab{font-family:'Amiri',serif;font-size:30px;line-height:1.9;color:#8A5A5E;text-align:center}
 .hand{font-family:'Great Vibes',cursive;font-size:42px;color:#C98A8E}
 .title{font-family:'Playfair Display',serif;font-size:28px;color:#8A5A5E}
 small{font-weight:300;line-height:1.7;display:block}
-#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(rgba(255,245,245,.45),rgba(243,213,216,.55)),url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1200') center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:1s}
+#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(rgba(255,245,245,.45),rgba(243,213,216,.55)),url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:1s}
 #cover.hide{opacity:0;pointer-events:none;transform:scale(1.05)}
-.frame{position:relative;border:2px solid rgba(232,180,184,.8);border-radius:24px;padding:28px 18px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(232,180,184,.5);max-width:420px;width:100%}
+.frame{position:relative;z-index:2;border:2px solid rgba(232,180,184,.8);border-radius:24px;padding:28px 18px;background:rgba(255,255,255,.78);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(232,180,184,.5);max-width:420px;width:100%;min-height:260px;color:#8A5A5E}
+.frame p,.frame h1{position:relative;z-index:3;color:#8A5A5E}
 .bunga-pojok{position:absolute;width:85px;opacity:.95;pointer-events:none;z-index:1}
 .bunga-atas-kiri{top:-8px;left:-8px;transform:rotate(12deg)}
 .bunga-atas-kanan{top:-8px;right:-8px;transform:scaleX(-1) rotate(12deg)}
@@ -46,12 +47,4 @@ input,textarea{width:100%;padding:11px;border:1px solid #E8B4B8;border-radius:12
 .ucapan{background:#FFF5F5;border-radius:12px;padding:10px;margin:8px 0;text-align:left}
 .waBtn{background:#25D366;color:white;border:none;padding:8px 14px;border-radius:20px;cursor:pointer}
 #menuBawah{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:95;background:rgba(255,249,249,.92);backdrop-filter:blur(8px);border:1.5px solid #E8B4B8;border-radius:30px;padding:8px 6px;display:flex;gap:4px;box-shadow:0 8px 25px rgba(232,180,184,.45);max-width:96vw;overflow-x:auto}
-#menuBawah button{background:none;border:none;display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 2px;cursor:pointer;color:#8A5A5E;font-family:'Poppins';font-size:9px}
-#menuBawah .ico{width:36px;height:36px;border-radius:50%;background:#F3D5D8;border:1.5px solid #E8B4B8;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:2px}
-#menuBawah button.aktif .ico{background:#E8B4B8;color:white}
-</style>
-</head>
-<body>
-<div class="bg-taman"></div>
-<div id="cover"><div class="frame">
-<img class="bunga-pojok bunga-atas-kiri" src="https://images.unsplash.com/photo-149075096786
+#menuBawah button{background:none;border:none;display:flex;flex-direction:column;align-items:center;min-width:
