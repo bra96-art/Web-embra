@@ -7,183 +7,113 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;700&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins',sans-serif;background:#FDF0F2;color:#6B4A4F;overflow-x:hidden}
+body{font-family:'Poppins',sans-serif;color:#6B4A4F;overflow-x:hidden;background:#FDF0F2;padding-bottom:80px}
+.bg-taman{position:fixed;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1200') center/cover no-repeat}
+.bg-taman:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,245,245,.55),rgba(243,213,216,.65))}
 .arab{font-family:'Amiri',serif;font-size:28px;line-height:1.9;color:#8A5A5E;text-align:center}
 .hand{font-family:'Great Vibes',cursive;font-size:42px;color:#C98A8E}
 .title{font-family:'Playfair Display',serif;font-size:28px;color:#8A5A5E}
 small{font-weight:300;line-height:1.7;display:block}
-/* COVER */
-#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(#FFF5F5,#F3D5D8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:1s}
+#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(rgba(255,245,245,.45),rgba(243,213,216,.55)),url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1200') center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:1s}
 #cover.hide{opacity:0;pointer-events:none;transform:scale(1.05)}
-.frame{position:relative;border:2px solid #E8B4B8;border-radius:24px;padding:28px 18px;background:rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(232,180,184,.5);max-width:420px;width:100%}
-.frame:before,.frame:after{content:"🌸 🌿 🌸";position:absolute;left:0;right:0;font-size:18px}
+.frame{position:relative;border:2px solid rgba(232,180,184,.8);border-radius:24px;padding:28px 18px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(232,180,184,.5);max-width:420px;width:100%}
+.frame:before,.frame:after{content:"🌸 🌿 🌸";position:absolute;left:0;right:0;font-size:18px;animation:goYang 3s ease-in-out infinite}
 .frame:before{top:-12px}.frame:after{bottom:-12px}
-.petal{position:fixed;top:-20px;z-index:101;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@keyframes goYang{50%{transform:rotate(-2deg) translateY(-2px)}}
+.petal{position:fixed;top:-20px;z-index:101;pointer-events:none;animation:fall linear forwards;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(320deg) translateX(30px);opacity:0}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .fade{animation:fadeUp 1s both}
 .btn{background:#E8B4B8;color:white;border:none;padding:12px 28px;border-radius:30px;font-size:16px;cursor:pointer;box-shadow:0 5px 15px rgba(232,180,184,.6);animation:pulse 2s infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
-/* LEMBARAN */
-.wrap{max-width:480px;margin:0 auto;padding:16px 12px 40px}
-.lembar{background:#FFF9F9;border:1.5px solid #E8B4B8;border-radius:22px;padding:26px 18px;margin:18px 0;box-shadow:0 8px 25px rgba(232,180,184,.35);position:relative;opacity:0;transform:translateY(30px);transition:1s;text-align:center}
+.wrap{max-width:480px;margin:0 auto;padding:16px 12px 20px}
+.lembar{background:rgba(255,249,249,.88);backdrop-filter:blur(4px);border:1.5px solid rgba(232,180,184,.8);border-radius:22px;padding:26px 18px;margin:18px 0;box-shadow:0 8px 25px rgba(232,180,184,.35);position:relative;opacity:0;transform:translateY(30px);transition:1s;text-align:center}
 .lembar.show{opacity:1;transform:none}
-.lembar:before{content:"🌸 🌿 🌸 🌿 🌸";display:block;font-size:16px;margin-bottom:12px}
-.kotak{background:white;border:1px solid #F3D5D8;border-radius:16px;padding:16px;margin:12px 0}
+.lembar:before{content:"🌸 🌿 🌸 🌿 🌸";display:block;font-size:16px;margin-bottom:12px;animation:goYang 3s ease-in-out infinite}
+.kotak{background:rgba(255,255,255,.9);border:1px solid #F3D5D8;border-radius:16px;padding:16px;margin:12px 0}
 img.foto{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid #E8B4B8}
 .galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .galeri img{width:100%;height:130px;object-fit:cover;border-radius:12px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #E8B4B8;border-radius:12px;margin:6px 0;font-family:'Poppins'}
-#musicBtn{position:fixed;left:14px;bottom:14px;z-index:90;width:48px;height:48px;border-radius:50%;background:#E8B4B8;color:white;border:none;font-size:20px}
-#editBtn{position:fixed;right:14px;bottom:14px;z-index:90;display:none;background:#8A5A5E;color:white;border:none;padding:10px 16px;border-radius:20px}
+input,textarea{width:100%;padding:11px;border:1px solid #E8B4B8;border-radius:12px;margin:6px 0;font-family:'Poppins'}
+#musicBtn{position:fixed;left:14px;bottom:86px;z-index:90;width:48px;height:48px;border-radius:50%;background:#E8B4B8;color:white;border:none;font-size:20px}
+#editBtn{position:fixed;right:14px;bottom:86px;z-index:90;display:none;background:#8A5A5E;color:white;border:none;padding:10px 16px;border-radius:20px}
 #panel{position:fixed;inset:0;z-index:200;background:white;overflow:auto;padding:16px;display:none}
 .count{display:flex;gap:8px;justify-content:center}
 .count div{background:#F3D5D8;border-radius:12px;padding:10px;min-width:62px}
 .count b{font-size:22px;display:block}
 .ucapan{background:#FFF5F5;border-radius:12px;padding:10px;margin:8px 0;text-align:left}
 .waBtn{background:#25D366;color:white;border:none;padding:8px 14px;border-radius:20px;cursor:pointer}
+#menuBawah{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:95;background:rgba(255,249,249,.92);backdrop-filter:blur(8px);border:1.5px solid #E8B4B8;border-radius:30px;padding:8px 6px;display:flex;gap:4px;box-shadow:0 8px 25px rgba(232,180,184,.45);max-width:96vw;overflow-x:auto}
+#menuBawah button{background:none;border:none;display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 2px;cursor:pointer;color:#8A5A5E;font-family:'Poppins';font-size:9px}
+#menuBawah .ico{width:36px;height:36px;border-radius:50%;background:#F3D5D8;border:1.5px solid #E8B4B8;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:2px}
+#menuBawah button.aktif .ico{background:#E8B4B8;color:white}
 </style>
 </head>
 <body>
-
-<div id="cover">
-<div class="frame">
-<p class="fade">Undangan Pernikahan</p>
-<h1 class="hand fade" style="animation-delay:.3s" id="cNama">Raka &amp; Sinta</h1>
-<p class="fade" style="animation-delay:.6s">Yth. Bapak/Ibu/Saudara/i<br><b id="tamu">Tamu Undangan</b></p>
-<br><button class="btn fade" style="animation-delay:.9s" onclick="buka()">💌 Buka Undangan</button>
-</div>
-</div>
-
+<div class="bg-taman"></div>
+<div id="cover"><div class="frame"><p class="fade">Undangan Pernikahan</p><h1 class="hand fade" style="animation-delay:.3s" id="cNama">Raka &amp; Sinta</h1><p class="fade" style="animation-delay:.6s">Yth. Bapak/Ibu/Saudara/i<br><b id="tamu">Tamu Undangan</b></p><br><button class="btn fade" style="animation-delay:.9s" onclick="buka()">💌 Buka Undangan</button></div></div>
 <button id="musicBtn" onclick="toggleMusik()">🎵</button>
 <button id="editBtn" onclick="bukaPanel()">✏️ Edit</button>
 <audio id="musik" loop></audio>
-
-<div class="wrap" id="isi">
-<div class="lembar">
-<p>Assalamualaikum Warahmatullahi Wabarakatuh</p><br>
-<p class="arab" id="ayat">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
-<small id="arti">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</small>
-<div class="kotak"><small id="pembukaan">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu pada acara pernikahan kami:</small></div>
-</div>
-
-<div class="lembar">
-<img class="foto" id="fotoPria" src="https://via.placeholder.com/300x300?text=Mempelai+Pria"><br><br>
-<h2 class="title" id="namaPria">Raka Pratama</h2><small id="ortuPria">Putra dari Bapak ... &amp; Ibu ...</small>
-<p class="hand">&amp;</p>
-<img class="foto" id="fotoWanita" src="https://via.placeholder.com/300x300?text=Mempelai+Wanita"><br><br>
-<h2 class="title" id="namaWanita">Sinta Dewi</h2><small id="ortuWanita">Putri dari Bapak ... &amp; Ibu ...</small>
-</div>
-
-<div class="lembar">
-<p class="title">Save The Date</p>
-<div class="count"><div><b id="d">00</b>Hari</div><div><b id="h">00</b>Jam</div><div><b id="m">00</b>Menit</div><div><b id="s">00</b>Detik</div></div>
-<div class="kotak"><b>Akad &amp; Resepsi</b><br><small id="tgl">Sabtu, 20 Desember 2026<br>08.00 - Selesai<br><span id="alamat">Gedung Serbaguna Ciawi, Bogor</span></small><br><br><a href="https://maps.google.com/?q=Ciawi+Bogor" target="_blank"><button class="btn">📍 Google Maps</button></a></div>
-</div>
-
-<div class="lembar"><p class="title">Galeri</p><div class="galeri" id="galeri"><img src="https://via.placeholder.com/300x200"><img src="https://via.placeholder.com/300x200"><img src="https://via.placeholder.com/300x200"><img src="https://via.placeholder.com/300x200"></div></div>
-
+<div class="wrap">
+<div class="lembar"><p>Assalamualaikum Warahmatullahi Wabarakatuh</p><br><p class="arab" id="ayat">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p><small id="arti">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</small><div class="kotak"><small id="pembukaan">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu pada acara pernikahan kami:</small></div></div>
+<div class="lembar"><img class="foto" id="fotoPria" src="https://via.placeholder.com/300x300?text=Mempelai+Pria"><br><br><h2 class="title" id="namaPria">Raka Pratama</h2><small id="ortuPria">Putra dari Bapak ... &amp; Ibu ...</small><p class="hand">&amp;</p><img class="foto" id="fotoWanita" src="https://via.placeholder.com/300x300?text=Mempelai+Wanita"><br><br><h2 class="title" id="namaWanita">Sinta Dewi</h2><small id="ortuWanita">Putri dari Bapak ... &amp; Ibu ...</small></div>
+<div class="lembar"><p class="title">Save The Date</p><div class="count"><div><b id="d">00</b>Hari</div><div><b id="h">00</b>Jam</div><div><b id="m">00</b>Menit</div><div><b id="s">00</b>Detik</div></div><div class="kotak"><b>Akad &amp; Resepsi</b><br><small id="tgl">Sabtu, 20 Desember 2026<br>08.00 - Selesai<br><span id="alamat">Gedung Serbaguna Ciawi, Bogor</span></small><br><br><a href="https://maps.google.com/?q=Ciawi+Bogor" target="_blank"><button class="btn">📍 Google Maps</button></a></div></div>
+<div class="lembar"><p class="title">Galeri</p><div class="galeri"><img src="https://via.placeholder.com/300x200"><img src="https://via.placeholder.com/300x200"><img src="https://via.placeholder.com/300x200"><img src="https://via.placeholder.com/300x200"></div></div>
 <div class="lembar"><p class="title">Amplop Digital</p><div class="kotak"><small id="rek">BCA - 1234567890 a.n Raka</small><br><button class="btn" onclick="salin()">Salin</button></div><div class="kotak"><small>QRIS</small><br><img id="qris" src="https://via.placeholder.com/200x200?text=QRIS" style="width:160px"></div></div>
-
-<div class="lembar">
-<p class="hand">Kirim Doa &amp; Ucapan</p>
-<div class="kotak">
-<button class="btn" onclick="rsvp('Hadir')">✅ Hadir</button>
-<button class="btn" onclick="rsvp('Berhalangan')">❌ Berhalangan</button>
-<p id="rsvpInfo" style="margin-top:8px"></p>
-<input id="uNama" placeholder="Nama kamu">
-<textarea id="uIsi" placeholder="Tulis doa terbaikmu untuk kedua mempelai..."></textarea>
-<button class="btn" onclick="kirimUcapan()">Kirim Ucapan 💌</button>
-<div id="listUcapan"></div>
+<div class="lembar"><p class="hand">Kirim Doa &amp; Ucapan</p><div class="kotak"><button class="btn" onclick="rsvp('Hadir')">✅ Hadir</button><button class="btn" onclick="rsvp('Berhalangan')">❌ Berhalangan</button><p id="rsvpInfo"></p><input id="uNama" placeholder="Nama kamu"><textarea id="uIsi" placeholder="Tulis doa terbaikmu untuk kedua mempelai..."></textarea><button class="btn" onclick="kirimUcapan()">Kirim Ucapan 💌</button><div id="listUcapan"></div></div></div>
+<div class="lembar"><small>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</small><br><br><p class="arab">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><small>"Semoga Allah memberkahi kalian dan mengumpulkan kalian dalam kebaikan."</small><br><br><p>Wassalamualaikum Warahmatullahi Wabarakatuh</p><p class="hand" id="penutupNama">Raka &amp; Sinta</p></div>
 </div>
+<div id="menuBawah">
+<button onclick="keLembar(0,this)"><span class="ico">🌸</span>Pembukaan</button>
+<button onclick="keLembar(1,this)"><span class="ico">💑</span>Mempelai</button>
+<button onclick="keLembar(2,this)"><span class="ico">📅</span>Tanggal</button>
+<button onclick="keLembar(3,this)"><span class="ico">🖼️</span>Galeri</button>
+<button onclick="keLembar(4,this)"><span class="ico">💌</span>Amplop</button>
+<button onclick="keLembar(5,this)"><span class="ico">💬</span>Ucapan</button>
+<button onclick="keLembar(6,this)"><span class="ico">🙏</span>Penutup</button>
 </div>
-
-<div class="lembar">
-<small>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</small><br><br>
-<p class="arab" id="doa">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
-<small id="artiDoa">"Semoga Allah memberkahi kalian dan mengumpulkan kalian dalam kebaikan."</small><br><br>
-<p>Wassalamualaikum Warahmatullahi Wabarakatuh</p>
-<p class="hand" id="penutupNama">Raka &amp; Sinta</p>
-</div>
-</div>
-
-<!-- PANEL ADMIN -->
-<div id="panel">
-<h2>Panel Admin</h2>
-<div id="loginBox">
-<input id="lu" placeholder="Username"><input id="lp" type="password" placeholder="Password">
-<button class="btn" onclick="login()">Login</button><p>Default: admin / 1234</p>
-</div>
+<div id="panel"><h2>Panel Admin</h2><div id="loginBox"><input id="lu" placeholder="Username"><input id="lp" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button><p>Default: admin / 1234</p></div>
 <div id="adminBox" style="display:none">
 <label>Username Baru</label><input id="nu"><label>Password Baru</label><input id="np">
-<label>Nama Mempelai (cover)</label><input id="eCover">
-<label>Nama Pria</label><input id="ePria"><label>Orang Tua Pria</label><input id="eOrtP">
-<label>Nama Wanita</label><input id="eWanita"><label>Orang Tua Wanita</label><input id="eOrtW">
-<label>Ayat Arab</label><textarea id="eAyat"></textarea><label>Artinya</label><textarea id="eArti"></textarea>
-<label>Pembukaan</label><textarea id="ePemb"></textarea>
-<label>Tanggal Acara (cth: 2026-12-20T08:00)</label><input id="eTgl">
+<label>Nama Cover</label><input id="eCover"><label>Nama Pria</label><input id="ePria"><label>Orang Tua Pria</label><input id="eOrtP"><label>Nama Wanita</label><input id="eWanita"><label>Orang Tua Wanita</label><input id="eOrtW">
+<label>Ayat Arab</label><textarea id="eAyat"></textarea><label>Artinya</label><textarea id="eArti"></textarea><label>Pembukaan</label><textarea id="ePemb"></textarea>
+<label>Tanggal Buat Countdown (2026-12-20T08:00)</label><input id="eTglCD"><label>Teks Tanggal Ditampilkan</label><input id="eTglTxt">
 <label>Alamat</label><input id="eAlmt"><label>Rekening</label><input id="eRek">
-<label>Upload Musik (mp3/m4a/wav/ogg)</label><input type="file" id="fMusik" accept="audio/*">
-<label>Link Musik</label><input id="eMusik">
-<label>Foto Pria</label><input type="file" id="fPria" accept="image/*">
-<label>Foto Wanita</label><input type="file" id="fWanita" accept="image/*">
-<label>QRIS</label><input type="file" id="fQris" accept="image/*">
-<hr><h3>Daftar Tamu (200 orang)</h3>
-<textarea id="daftar" placeholder="Satu nama per baris, format: Nama|NomorWA contoh: Budi|081234"></textarea>
-<label>Template Pesan WA</label><textarea id="tpl" rows="8"></textarea>
-<button class="btn" onclick="simpan()">💾 Simpan</button>
-<button class="btn" onclick="renderTamu()">Tampilkan Daftar Tamu + WA</button>
-<div id="tamuList"></div>
-<button class="btn" onclick="exportHTML()">⬇️ Download index.html</button>
-<button class="btn" onclick="resetAll()">Reset</button>
-<button class="btn" onclick="document.getElementById('panel').style.display='none'">Tutup</button>
-</div>
-</div>
-
+<label>Upload Musik mp3/m4a/wav/ogg</label><input type="file" id="fMusik" accept="audio/*"><label>Link Musik</label><input id="eMusik">
+<label>Foto Pria</label><input type="file" id="fPria" accept="image/*"><label>Foto Wanita</label><input type="file" id="fWanita" accept="image/*"><label>QRIS</label><input type="file" id="fQris" accept="image/*">
+<hr><h3>Daftar Tamu 200 Orang</h3><textarea id="daftar" placeholder="Nama|NomorWA"></textarea><label>Template WA</label><textarea id="tpl" rows="8"></textarea>
+<button class="btn" onclick="simpan()">💾 Simpan</button><button class="btn" onclick="renderTamu()">Tampilkan Daftar Tamu</button><div id="tamuList"></div>
+<button class="btn" onclick="exportHTML()">⬇️ Download index.html</button><button class="btn" onclick="resetAll()">Reset</button><button class="btn" onclick="document.getElementById('panel').style.display='none'">Tutup</button>
+</div></div>
 <script>
 let S=JSON.parse(localStorage.getItem('und')||'{}');
-let user=localStorage.getItem('u')||'admin', pass=localStorage.getItem('p')||'1234';
+let user=localStorage.getItem('u')||'admin',pass=localStorage.getItem('p')||'1234';
 function save(){localStorage.setItem('und',JSON.stringify(S))}
-function apply(){
- if(S.ayat)document.getElementById('ayat').innerText=S.ayat;
- if(S.arti)document.getElementById('arti').innerText=S.arti;
- if(S.pemb)document.getElementById('pembukaan').innerText=S.pemb;
- if(S.cover)document.getElementById('cNama').innerText=S.cover;
- if(S.pria)document.getElementById('namaPria').innerText=S.pria;
- if(S.wanita)document.getElementById('namaWanita').innerText=S.wanita;
- if(S.ortP)document.getElementById('ortuPria').innerText=S.ortP;
- if(S.ortW)document.getElementById('ortuWanita').innerText=S.ortW;
- if(S.tgl)document.getElementById('tgl').innerText=S.tgl;
- if(S.alamat)document.getElementById('alamat').innerText=S.alamat;
- if(S.rek)document.getElementById('rek').innerText=S.rek;
- if(S.musik)document.getElementById('musik').src=S.musik;
- if(S.fotoP)document.getElementById('fotoPria').src=S.fotoP;
- if(S.fotoW)document.getElementById('fotoWanita').src=S.fotoW;
- if(S.qris)document.getElementById('qris').src=S.qris;
- if(S.tpl)document.getElementById('tpl').value=S.tpl;
-}
-const q=new URLSearchParams(location.search);
-if(q.get('to'))document.getElementById('tamu').innerText=q.get('to');
-if(q.get('admin')=='true')document.getElementById('editBtn').style.display='block';
-function buka(){document.getElementById('cover').classList.add('hide');document.getElementById('musik').play().catch(()=>{})}
-function toggleMusik(){let a=document.getElementById('musik');a.paused?a.play():a.pause()}
-function salin(){navigator.clipboard.writeText(document.getElementById('rek').innerText);alert('Tersalin!')}
-function rsvp(v){localStorage.setItem('rsvp',v);document.getElementById('rsvpInfo').innerText='Kamu: '+v+' ❤️'}
-function kirimUcapan(){let n=document.getElementById('uNama').value||'Tamu',t=document.getElementById('uIsi').value;if(!t)return;let list=JSON.parse(localStorage.getItem('uc')||'[]');list.unshift({n,t});localStorage.setItem('uc',JSON.stringify(list));renderUcapan();buatBunga()}
-function renderUcapan(){let list=JSON.parse(localStorage.getItem('uc')||'[]');document.getElementById('listUcapan').innerHTML=list.map(u=>`<div class="ucapan"><b>${u.n}</b><br><small>${u.t}</small></div>`).join('')}
-function buatBunga(){for(let i=0;i<12;i++){let s=document.createElement('div');s.className='petal';s.innerText='🌸';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),6000)}}
-setInterval(buatBunga,4000);buatBunga();
+function apply(){if(S.ayat)ayat.innerText=S.ayat;if(S.arti)arti.innerText=S.arti;if(S.pemb)pembukaan.innerText=S.pemb;if(S.cover)cNama.innerText=S.cover;if(S.pria)namaPria.innerText=S.pria;if(S.wanita)namaWanita.innerText=S.wanita;if(S.ortP)ortuPria.innerText=S.ortP;if(S.ortW)ortuWanita.innerText=S.ortW;if(S.tglTxt)tgl.innerText=S.tglTxt;if(S.alamat)alamat.innerText=S.alamat;if(S.rek)rek.innerText=S.rek;if(S.musik)musik.src=S.musik;if(S.fotoP)fotoPria.src=S.fotoP;if(S.fotoW)fotoWanita.src=S.fotoW;if(S.qris)qris.src=S.qris;if(S.tpl)tpl.value=S.tpl}
+const q=new URLSearchParams(location.search);if(q.get('to'))tamu.innerText=q.get('to');if(q.get('admin')=='true')editBtn.style.display='block';
+function buka(){cover.classList.add('hide');musik.play().catch(()=>{})}
+function toggleMusik(){musik.paused?musik.play():musik.pause()}
+function salin(){navigator.clipboard.writeText(rek.innerText);alert('Tersalin!')}
+function rsvp(v){localStorage.setItem('rsvp',v);rsvpInfo.innerText='Kamu: '+v}
+function kirimUcapan(){let n=uNama.value||'Tamu',t=uIsi.value;if(!t)return;let l=JSON.parse(localStorage.getItem('uc')||'[]');l.unshift({n,t});localStorage.setItem('uc',JSON.stringify(l));renderUcapan()}
+function renderUcapan(){let l=JSON.parse(localStorage.getItem('uc')||'[]');listUcapan.innerHTML=l.map(u=>`<div class="ucapan"><b>${u.n}</b><br><small>${u.t}</small></div>`).join('')}
+function buatBunga(){for(let i=0;i<5;i++){let s=document.createElement('div');s.className='petal';s.innerText='🌸';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(6+Math.random()*4)+'s';s.style.fontSize='14px';document.body.appendChild(s);setTimeout(()=>s.remove(),10000)}}
+setInterval(buatBunga,7000);buatBunga();
 let obs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')));document.querySelectorAll('.lembar').forEach(e=>obs.observe(e));
-setInterval(()=>{let t=new Date(S.tgl||'2026-12-20T08:00:00')-new Date();if(t<0)t=0;let d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;document.getElementById('d').innerText=d;document.getElementById('h').innerText=h;document.getElementById('m').innerText=m;document.getElementById('s').innerText=s},1000);
-function bukaPanel(){document.getElementById('panel').style.display='block';isiForm()}
-function login(){if(document.getElementById('lu').value==user&&document.getElementById('lp').value==pass){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block'}else alert('Salah!')}
-function isiForm(){eCover.value=S.cover||'';ePria.value=S.pria||'';eWanita.value=S.wanita||'';eAyat.value=S.ayat||document.getElementById('ayat').innerText;eArti.value=S.arti||'';ePemb.value=S.pemb||'';eTgl.value=S.tgl||'';eAlmt.value=S.alamat||'';eRek.value=S.rek||'';eMusik.value=S.musik||'';daftar.value=S.daftar||'';tpl.value=S.tpl||`Assalamualaikum Warahmatullahi Wabarakatuh\nYth. Bapak/Ibu/Saudara/i [Nama]\nDengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami.\nBerikut undangan digitalnya:\n${location.origin+location.pathname}?to=[Nama]\nMerupakan suatu kehormatan bagi kami apabila berkenan hadir.\nWassalamualaikum Warahmatullahi Wabarakatuh\nKami yang berbahagia, Raka & Sinta`}
-function fileTo(id,key){let f=document.getElementById(id).files[0];if(!f)return;let r=new FileReader();r.onload=e=>{S[key]=e.target.result;save();apply()};r.readAsDataURL(f)}
-function simpan(){if(nu.value)user=nu.value;if(np.value)pass=np.value;localStorage.setItem('u',user);localStorage.setItem('p',pass);S.cover=eCover.value;S.pria=ePria.value;S.wanita=eWanita.value;S.ayat=eAyat.value;S.arti=eArti.value;S.pemb=ePemb.value;S.tgl=eTgl.value;S.alamat=eAlmt.value;S.rek=eRek.value;S.musik=eMusik.value;S.daftar=daftar.value;S.tpl=tpl.value;fileTo('fMusik','musik');fileTo('fPria','fotoP');fileTo('fWanita','fotoW');fileTo('fQris','qris');save();apply();alert('Tersimpan! Username: '+user)}
-function renderTamu(){let lines=daftar.value.split('\n').filter(Boolean);document.getElementById('tamuList').innerHTML=lines.map(l=>{let[n,no]=l.split('|');let msg=encodeURIComponent(tpl.value.replaceAll('[Nama]',n));return `<div class="ucapan"><b>${n}</b> ${no||''} <button class="waBtn" onclick="window.open('https://wa.me/${(no||'').replace(/[^0-9]/g,'')}?text=${msg}')">💬 Kirim WA</button></div>`}).join('')}
-function exportHTML(){let blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click()}
+setInterval(()=>{let target=new Date(S.tglCD||'2026-12-20T08:00:00');let t=target-new Date();if(isNaN(t)||t<0)t=0;d.innerText=Math.floor(t/864e5);h.innerText=Math.floor(t/36e5)%24;m.innerText=Math.floor(t/6e4)%60;s.innerText=Math.floor(t/1e3)%60},1000);
+function keLembar(i,el){document.querySelectorAll('.lembar')[i].scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#menuBawah button').forEach(b=>b.classList.remove('aktif'));el.classList.add('aktif')}
+let obsMenu=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){let idx=[...document.querySelectorAll('.lembar')].indexOf(e.target);document.querySelectorAll('#menuBawah button').forEach((b,j)=>b.classList.toggle('aktif',j==idx))}})},{threshold:.4});
+document.querySelectorAll('.lembar').forEach(l=>obsMenu.observe(l));
+function bukaPanel(){panel.style.display='block';isiForm()}
+function login(){if(lu.value==user&&lp.value==pass){loginBox.style.display='none';adminBox.style.display='block'}else alert('Salah!')}
+function isiForm(){eCover.value=S.cover||'';ePria.value=S.pria||'';eOrtP.value=S.ortP||'';eWanita.value=S.wanita||'';eOrtW.value=S.ortW||'';eAyat.value=S.ayat||ayat.innerText;eArti.value=S.arti||'';ePemb.value=S.pemb||'';eTglCD.value=S.tglCD||'2026-12-20T08:00';eTglTxt.value=S.tglTxt||'';eAlmt.value=S.alamat||'';eRek.value=S.rek||'';eMusik.value=S.musik||'';daftar.value=S.daftar||'';tpl.value=S.tpl||`Assalamualaikum Warahmatullahi Wabarakatuh\nYth. Bapak/Ibu/Saudara/i [Nama]\nDengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami.\nBerikut undangan digitalnya:\n${location.origin+location.pathname}?to=[Nama]\nMerupakan suatu kehormatan bagi kami apabila berkenan hadir.\nWassalamualaikum Warahmatullahi Wabarakatuh\nKami yang berbahagia, Raka & Sinta`}
+function fileTo(id,k){let f=document.getElementById(id).files[0];if(!f)return;let r=new FileReader();r.onload=e=>{S[k]=e.target.result;save();apply()};r.readAsDataURL(f)}
+function simpan(){if(nu.value)user=nu.value;if(np.value)pass=np.value;localStorage.setItem('u',user);localStorage.setItem('p',pass);S.cover=eCover.value;S.pria=ePria.value;S.ortP=eOrtP.value;S.wanita=eWanita.value;S.ortW=eOrtW.value;S.ayat=eAyat.value;S.arti=eArti.value;S.pemb=ePemb.value;S.tglCD=eTglCD.value;S.tglTxt=eTglTxt.value;S.alamat=eAlmt.value;S.rek=eRek.value;S.musik=eMusik.value;S.daftar=daftar.value;S.tpl=tpl.value;fileTo('fMusik','musik');fileTo('fPria','fotoP');fileTo('fWanita','fotoW');fileTo('fQris','qris');save();apply();alert('Tersimpan!')}
+function renderTamu(){let lines=daftar.value.split('\n').filter(Boolean);tamuList.innerHTML=lines.map(l=>{let[n,no]=l.split('|');let msg=encodeURIComponent(tpl.value.replaceAll('[Nama]',n));return `<div class="ucapan"><b>${n}</b> <button class="waBtn" onclick="window.open('https://wa.me/${(no||'').replace(/[^0-9]/g,'')}?text=${msg}')">Kirim WA</button></div>`}).join('')}
+function exportHTML(){let b=new Blob([document.documentElement.outerHTML],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='index.html';a.click()}
 function resetAll(){localStorage.clear();location.reload()}
 apply();renderUcapan();
 </script>
 </body>
-  </html>
+                                                                                                                                                                                                             </html>
