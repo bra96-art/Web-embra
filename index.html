@@ -12,14 +12,12 @@ body{font-family:'Poppins',sans-serif;color:#7A4A5A;background:linear-gradient(1
 .hand{font-family:'Great Vibes',cursive;font-size:38px;color:#DB2777}
 .title{font-family:'Playfair Display',serif;font-size:26px;color:#9D174D}
 small{font-weight:300;line-height:1.7;display:block;color:#9D6B7D}
-#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#FDE7F1,#F9A8C9,#F472B6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:1s}
-#cover.hide{opacity:0;pointer-events:none}
+#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#FDE7F1,#F9A8C9,#F472B6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 .arch{width:220px;height:300px;border:2px solid #F472B6;border-radius:110px 110px 18px 18px;background:linear-gradient(180deg,#FFF0F6,#FBCFE8);display:flex;align-items:center;justify-content:center;font-size:72px;margin:14px auto;box-shadow:0 15px 35px rgba(219,39,119,.3)}
 .btn{background:linear-gradient(90deg,#EC4899,#F472B6);color:white;border:none;padding:12px 26px;border-radius:30px;font-size:15px;cursor:pointer}
 .btnWA{background:#25D366;color:white;border:none;padding:12px 20px;border-radius:30px;cursor:pointer}
 .wrap{max-width:480px;margin:0 auto;padding:0 12px}
-.slide{background:linear-gradient(180deg,#FFF7FA,#FDE7F1);border-radius:24px;padding:26px 18px;margin:22px 0;text-align:center;box-shadow:0 12px 30px rgba(219,39,119,.22);border:1.5px solid #F9A8C9;opacity:0;transform:translateY(50px) scale(.96);transition:all .9s cubic-bezier(.2,.8,.3,1)}
-.slide.show{opacity:1;transform:none}
+.slide{background:linear-gradient(180deg,#FFF7FA,#FDE7F1);border-radius:24px;padding:26px 18px;margin:22px 0;text-align:center;box-shadow:0 12px 30px rgba(219,39,119,.22);border:1.5px solid #F9A8C9;opacity:1}
 .slide.oval{border-radius:160px 160px 24px 24px;padding-top:36px}
 .kotak{background:white;border:1px solid #FBCFE8;border-radius:16px;padding:16px;margin:12px 0}
 img.foto{width:150px;height:200px;object-fit:cover;border-radius:80px 80px 12px 12px;border:2px solid #F472B6;background:#FBCFE8}
@@ -52,44 +50,4 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #F472B6;border-ra
 <div id="cover">
 <div class="arch">👰🤵</div>
 <p style="letter-spacing:3px;font-size:13px;color:#9D174D">THE WEDDING OF</p>
-<h1 class="title" id="cNama" style="font-size:34px">Raka &amp; Sinta</h1>
-<p>Yth. Bapak/Ibu/Saudara/i<br><b id="tamu">Tamu Undangan</b><br>di Tempat</p><br>
-<button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
-</div>
-<button id="musicBtn" onclick="toggleMusik()">🎵</button>
-<button id="editBtn" onclick="bukaPanel()">✏️ Edit</button>
-<audio id="musik" loop></audio>
-<div class="wrap">
-<div class="slide oval"><p class="arab">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><p style="font-size:13px">Assalamualaikum Warahmatullahi Wabarakatuh</p><br><p class="arab" id="ayat">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p><small id="arti">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</small><div class="kotak"><small id="pembukaan">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu pada acara pernikahan kami:</small></div></div>
-<div class="slide"><img class="foto" id="fotoPria"><br><br><h2 class="title" id="namaPria">Raka Pratama</h2><small id="ortuPria">Putra dari Bapak ... &amp; Ibu ...</small><p class="hand">&amp;</p><img class="foto" id="fotoWanita"><br><br><h2 class="title" id="namaWanita">Sinta Dewi</h2><small id="ortuWanita">Putri dari Bapak ... &amp; Ibu ...</small></div>
-<div class="slide"><p class="title">Save The Date</p><p><small>Kami akan menikah, dan kami ingin Anda menjadi bagian dari hari istimewa kami!</small></p><div class="count"><div><b id="d">00</b>Hari</div><div><b id="h">00</b>Jam</div><div><b id="m">00</b>Menit</div><div><b id="s">00</b>Detik</div></div><div class="kotak"><b>Akad &amp; Resepsi</b><br><small id="tgl">Sabtu, 20 Desember 2026<br>08.00 - Selesai<br><span id="alamat">Gedung Serbaguna Ciawi, Bogor</span></small><br><br><a href="https://maps.google.com/?q=Ciawi+Bogor" target="_blank"><button class="btn">📍 Lihat Maps</button></a></div></div>
-<div class="slide"><p class="title">Galeri</p><div class="galeri"><img><img><img><img></div></div>
-<div class="slide"><p class="title">Amplop Digital</p><div class="kotak" style="padding:20px"><div id="logoAmplop" style="width:100px;height:56px;margin:0 auto 10px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:white;background:#108EE9">DANA</div><small id="namaAmplop" style="font-size:16px;font-weight:500">081400692469</small><br><small id="atasNama">a.n. Raka Pratama</small><br><img id="qris" style="width:170px;display:none;margin:10px auto;background:#FBCFE8;border-radius:12px"><br><button class="btn" onclick="salinAmplop()">Salin Nomor</button></div></div>
-<div class="slide"><p class="title">Tinggalkan Doa &amp; Ucapan</p><p><small>Berikan ucapan terbaik untuk Kedua Mempelai &amp; Konfirmasi Kehadiran</small></p><div class="kotak"><input id="uNama" placeholder="Nama kamu"><textarea id="uIsi" placeholder="Berikan Ucapan & Do'a"></textarea><p>Konfirmasi Kehadiran?</p><button class="btn" onclick="rsvp('Hadir')">✓ Hadir</button><button class="btn" onclick="rsvp('Tidak Hadir')" style="background:#F9A8C9">✕ Tidak Hadir</button><p id="rsvpInfo"></p><button class="btn" style="width:100%;margin-top:8px" onclick="kirimUcapan()">Send</button><div id="listUcapan"></div></div></div>
-<div class="slide oval"><small>Atas kehadiran dan do'a restu dari Bapak/Ibu/Saudara/i sekalian, kami mengucapkan Terima Kasih.</small><br><br><p class="arab">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><small>"Semoga Allah memberkahi kalian dan mengumpulkan kalian dalam kebaikan."</small><br><br><p class="arab">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><p style="font-size:13px">Wassalamualaikum Warahmatullahi Wabarakatuh</p><p><small>Kami yang berbahagia</small></p><p class="hand" id="penutupNama">Raka &amp; Sinta</p></div>
-</div>
-<div id="menuBawah">
-<button onclick="keLembar(0,this)">⌂</button>
-<button onclick="keLembar(1,this)">👥</button>
-<button onclick="keLembar(2,this)">📅</button>
-<button onclick="keLembar(4,this)">💌</button>
-<button onclick="keLembar(5,this)">💬</button>
-</div>
-<div id="panel"><h2>Panel Admin</h2><div id="loginBox"><input id="lu" placeholder="Username"><input id="lp" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button><p>Default: admin / 1234</p></div>
-<div id="adminBox" style="display:none">
-<label>Username Baru</label><input id="nu"><label>Password Baru</label><input id="np">
-<label>Nama Cover</label><input id="eCover"><label>Nama Pria</label><input id="ePria"><label>Orang Tua Pria</label><input id="eOrtP"><label>Nama Wanita</label><input id="eWanita"><label>Orang Tua Wanita</label><input id="eOrtW">
-<label>Nama Penutup (paling bawah)</label><input id="ePenutup">
-<label>Ayat Arab</label><textarea id="eAyat"></textarea><label>Artinya</label><textarea id="eArti"></textarea><label>Pembukaan</label><textarea id="ePemb"></textarea>
-<label>Tanggal Countdown</label><input id="eTglCD"><label>Teks Tanggal</label><input id="eTglTxt"><label>Alamat</label><input id="eAlmt">
-<label>Jenis Amplop (yang muncul di web)</label><select id="eJenis"><option value="dana">DANA</option><option value="ovo">OVO</option><option value="bca">BCA</option><option value="mandiri">MANDIRI</option><option value="qris">QRIS</option></select>
-<label>Nomor Amplop</label><input id="eNoAmplop"><label>Atas Nama</label><input id="eAtasNama">
-<label>Upload Musik</label><input type="file" id="fMusik" accept="audio/*"><label>Link Musik</label><input id="eMusik">
-<label>Foto Pria</label><input type="file" id="fPria" accept="image/*"><label>Foto Wanita</label><input type="file" id="fWanita" accept="image/*"><label>QRIS</label><input type="file" id="fQris" accept="image/*">
-<hr><h3>Kirim ke Tamu - Cuma Nama Aja</h3><p><small>Tulis nama tamu, klik Kirim WA, langsung kebuka WA lu, tinggal pilih kontak di HP lu.</small></p>
-<input id="namaTamu" placeholder="Tulis nama tamu, contoh: Budi Santoso">
-<textarea id="tpl" rows="10"></textarea>
-<button class="btnWA" onclick="kirimWA()">💬 Kirim via WhatsApp Saya</button>
-<button class="btn" onclick="salinLink()">Salin Link</button><p id="linkInfo" style="word-break:break-all"></p><hr>
-<button class="btn" onclick="simpan()">💾 Simpan Semua</button>
-<button class="btn" onclick="exportHTML()">⬇️ Download index.html</button><button class="btn"
+<h1 class="title" id="cNama" style="font-size:34
