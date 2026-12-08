@@ -30,6 +30,7 @@ small{font-weight:300;line-height:1.7;display:block;color:#7A8AA0}
 .lembar .sudut.br{bottom:6px;right:6px;border-width:0 2px 2px 0;border-bottom-right-radius:14px}
 .lembar.show .sudut{opacity:1}
 .lembar.show:before{inset:12px}
+.labelAyat{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#E0F2FE,#FCE7F3);border:1px solid #BAE6FD;color:#6B8CAE;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.5px}
 .kotak{background:linear-gradient(180deg,#F0F9FF,#FFF7FA);border:1px solid #BAE6FD;border-radius:18px;padding:16px;margin:12px 0}
 img.foto{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid #fff;outline:2px solid #F9A8D4;outline-offset:3px;background:#E0F2FE;box-shadow:0 10px 25px rgba(107,140,174,.25)}
 .galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -51,6 +52,8 @@ input:focus,textarea:focus{outline:none;border-color:#F9A8D4}
 .rsvpBtn{flex:1;padding:14px;border-radius:16px;border:2px solid #BAE6FD;background:#fff;font-weight:600;cursor:pointer;font-family:'Poppins';font-size:15px}
 .rsvpBtn.pilihHadir{background:linear-gradient(90deg,#7DD3FC,#38BDF8);color:#fff;border-color:transparent}
 .rsvpBtn.pilihTidak{background:linear-gradient(90deg,#F9A8D4,#EC4899);color:#fff;border-color:transparent}
+.sentuhCahaya{position:fixed;z-index:999;pointer-events:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(125,211,252,.55),rgba(249,168,212,.35),transparent 70%);transform:translate(-50%,-50%);animation:hilangCahaya .85s ease-out forwards;box-shadow:0 0 24px 8px rgba(125,211,252,.45),0 0 34px 12px rgba(249,168,212,.35)}
+@keyframes hilangCahaya{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.4)}}
 </style>
 </head>
 <body>
@@ -59,7 +62,8 @@ input:focus,textarea:focus{outline:none;border-color:#F9A8D4}
 <button id="editBtn" onclick="bukaPanel()">✏️ Edit</button>
 <audio id="musik" loop></audio>
 <div class="wrap">
-<div class="lembar"><span class="sudut tl"></span><span class="sudut tr"></span><span class="sudut bl"></span><span class="sudut br"></span><p class="arab">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><p style="font-size:13px">Assalamualaikum Warahmatullahi Wabarakatuh</p><br><p class="arab" id="ayat">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p><small id="arti">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</small><div class="kotak"><small id="pembukaan">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu pada acara pernikahan kami:</small><p style="margin-top:12px;font-size:14px;line-height:1.8;color:#5A6B84">Assalamualaikum Warahmatullahi Wabarakatuh,<br><br>Dengan penuh rasa syukur dan bahagia, kami ingin mengundang Bapak/Ibu/Saudara/i, keluarga, sahabat, dan orang-orang tersayang untuk hadir dan menjadi bagian dari momen istimewa dalam hidup kami. Kehadiran dan doa restu dari kalian semua akan membuat hari bahagia ini terasa jauh lebih bermakna.<br><br>Kami sangat menantikan kehadiran kalian untuk merayakan hari penuh cinta ini bersama-sama. Sampai jumpa di hari bahagia kami ya! 💙💗</p></div></div>
+<div class="lembar"><span class="sudut tl"></span><span class="sudut tr"></span><span class="sudut bl"></span><span class="sudut br"></span><p class="arab">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><p style="font-size:13px">Assalamualaikum Warahmatullahi Wabarakatuh</p><br><p class="arab" id="ayat">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p><small id="arti">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</small><span class="labelAyat">QS. Ar-Rum : 21</span></div>
+<div class="lembar"><span class="sudut tl"></span><span class="sudut tr"></span><span class="sudut bl"></span><span class="sudut br"></span><p class="title" style="font-size:22px">Undangan</p><div class="kotak"><small id="pembukaan">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu pada acara pernikahan kami:</small><p style="margin-top:12px;font-size:14px;line-height:1.8;color:#5A6B84">Assalamualaikum Warahmatullahi Wabarakatuh,<br><br>Dengan penuh rasa syukur dan bahagia, kami ingin mengundang Bapak/Ibu/Saudara/i, keluarga, sahabat, dan orang-orang tersayang untuk hadir dan menjadi bagian dari momen istimewa dalam hidup kami. Kehadiran dan doa restu dari kalian semua akan membuat hari bahagia ini terasa jauh lebih bermakna.<br><br>Kami sangat menantikan kehadiran kalian untuk merayakan hari penuh cinta ini bersama-sama. Sampai jumpa di hari bahagia kami ya! 💙💗</p></div></div>
 <div class="lembar"><span class="sudut tl"></span><span class="sudut tr"></span><span class="sudut bl"></span><span class="sudut br"></span><img class="foto" id="fotoPria"><br><br><h2 class="title" id="namaPria">Raka Pratama</h2><small id="ortuPria">Putra dari Bapak ... &amp; Ibu ...</small><p class="hand">&amp;</p><img class="foto" id="fotoWanita"><br><br><h2 class="title" id="namaWanita">Sinta Dewi</h2><small id="ortuWanita">Putri dari Bapak ... &amp; Ibu ...</small></div>
 <div class="lembar"><span class="sudut tl"></span><span class="sudut tr"></span><span class="sudut bl"></span><span class="sudut br"></span><p class="title">Save The Date</p><p><small>Kami akan menikah, dan kami ingin Anda menjadi bagian dari hari istimewa kami!</small></p><div class="count"><div><b id="d">00</b>Hari</div><div><b id="h">00</b>Jam</div><div><b id="m">00</b>Menit</div><div><b id="s">00</b>Detik</div></div><div class="kotak"><b>Akad &amp; Resepsi</b><br><small id="tgl">Sabtu, 20 Desember 2026<br>08.00 - Selesai<br><span id="alamat">Gedung Serbaguna Ciawi, Bogor</span></small><br><br><a href="https://maps.google.com/?q=Ciawi+Bogor" target="_blank"><button class="btn">📍 Google Maps</button></a></div></div>
 <div class="lembar"><span class="sudut tl"></span><span class="sudut tr"></span><span class="sudut bl"></span><span class="sudut br"></span><p class="title">Galeri</p><div class="galeri"><img><img><img><img></div></div>
@@ -69,12 +73,12 @@ input:focus,textarea:focus{outline:none;border-color:#F9A8D4}
 </div>
 <div id="menuBawah">
 <button onclick="keLembar(0,this)"><span class="ico">🌸</span>Pembukaan</button>
-<button onclick="keLembar(1,this)"><span class="ico">💑</span>Mempelai</button>
-<button onclick="keLembar(2,this)"><span class="ico">📅</span>Tanggal</button>
-<button onclick="keLembar(3,this)"><span class="ico">🖼️</span>Galeri</button>
-<button onclick="keLembar(4,this)"><span class="ico">💌</span>Amplop</button>
-<button onclick="keLembar(5,this)"><span class="ico">💬</span>Ucapan</button>
-<button onclick="keLembar(6,this)"><span class="ico">🙏</span>Penutup</button>
+<button onclick="keLembar(2,this)"><span class="ico">💑</span>Mempelai</button>
+<button onclick="keLembar(3,this)"><span class="ico">📅</span>Tanggal</button>
+<button onclick="keLembar(4,this)"><span class="ico">🖼️</span>Galeri</button>
+<button onclick="keLembar(5,this)"><span class="ico">💌</span>Amplop</button>
+<button onclick="keLembar(6,this)"><span class="ico">💬</span>Ucapan</button>
+<button onclick="keLembar(7,this)"><span class="ico">🙏</span>Penutup</button>
 </div>
 <div id="panel"><h2>Panel Admin</h2><div id="loginBox"><input id="lu" placeholder="Username"><input id="lp" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button><p>Default: admin / 1234</p></div>
 <div id="adminBox" style="display:none">
@@ -125,7 +129,11 @@ function kirimWA(){var n=document.getElementById('namaTamu').value.trim();if(!n)
 function salinLink(){var link=buatLink();navigator.clipboard.writeText(link);document.getElementById('linkInfo').innerText=link;alert('Link tersalin: '+link)}
 function exportHTML(){var b=new Blob([document.documentElement.outerHTML],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='index.html';a.click()}
 function resetAll(){localStorage.clear();location.reload()}
+function buatCahaya(x,y){var c=document.createElement('div');c.className='sentuhCahaya';c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);setTimeout(function(){c.remove()},900)}
+document.addEventListener('touchstart',function(e){var t=e.touches[0];buatCahaya(t.clientX,t.clientY)},{passive:true});
+document.addEventListener('touchmove',function(e){var t=e.touches[0];buatCahaya(t.clientX,t.clientY)},{passive:true});
+document.addEventListener('click',function(e){buatCahaya(e.clientX,e.clientY)});
 apply();renderUcapan();
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                              </html>
+  </html>
